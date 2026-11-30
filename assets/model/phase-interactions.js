@@ -1,54 +1,66 @@
 const filters = document.querySelector("[data-filters]");
 if (filters) {
-  const cards = [...document.querySelectorAll("[data-publication-type]")];
-  const options = [...filters.querySelectorAll("button[data-filter]")];
-  const year = filters.querySelector("[data-publication-year-filter]");
-  const status = document.querySelector("[data-filter-status]");
-  const sources = document.querySelector("[data-publication-sources]");
-  const references = [...document.querySelectorAll("[data-reference-year]")];
+  const category = filters.querySelector("#publication-category");
+  const years = [...filters.querySelectorAll("#publication-year input")];
+  const latestYear = years.at(-1);
+  const month = filters.querySelector("#publication-month");
+  const groups = [...document.querySelectorAll("[data-publication-group]")].map(section => ({
+    section,
+    heading: section.querySelector("h2"),
+    rows: [...section.querySelectorAll("[data-publication-category]")],
+  }));
+  const status = filters.querySelector("[role=status]");
 
-  function render(kind) {
-    for (const option of options) {
-      option.setAttribute("aria-pressed", String(option.dataset.filter === kind));
+  function render() {
+    const year = years.find(option => option.checked)?.value;
+    let count = 0;
+    for (const { section, heading, rows } of groups) {
+      const matchesYear = !year || section.dataset.publicationGroup === year;
+      let groupCount = 0;
+      for (const row of rows) {
+        const rowCategory = row.dataset.publicationCategory;
+        const matchesCategory = !category.value || rowCategory === category.value ||
+          (category.value === "Sirküler" && ["vergi", "sgk"].includes(rowCategory));
+        row.hidden = !(matchesYear && matchesCategory &&
+          (!month.value || row.dataset.publicationMonth === month.value));
+        if (!row.hidden) groupCount++;
+      }
+      section.hidden = groupCount === 0;
+      heading.hidden = Boolean(year);
+      count += groupCount;
     }
-    for (const card of cards) {
-      card.hidden = Boolean((kind && card.dataset.publicationType !== kind) ||
-        (year.value && card.dataset.publicationYear !== year.value));
-    }
-    for (const reference of references) {
-      reference.hidden = Boolean((kind && kind !== "Sirküler") ||
-        (year.value && reference.dataset.referenceYear !== year.value));
-    }
-    if (sources) sources.hidden = references.every(reference => reference.hidden);
-    const count = cards.filter(card => !card.hidden).length;
-    status.textContent = count ? count + " yayın" :
-      (sources && !sources.hidden ? "Bu seçim için ELITAX Şirketler Grubu yayını bulunamadı. Dış kaynak arşivi aşağıda." :
-        "Bu seçim için yayın bulunamadı.");
+    status.textContent = count ? count + " yayın" : "Bu seçim için yayın bulunamadı.";
+  }
+
+  function setSelect(input, value) {
+    input.value = value || "";
+    if (input.selectedIndex === -1) input.value = "";
   }
 
   function readUrl() {
     const query = new URLSearchParams(location.search);
-    const kind = query.get("tur");
-    year.value = [...year.options].some(option => option.value === query.get("yil")) ? query.get("yil") : "";
-    render(options.some(option => option.dataset.filter === kind) ? kind : "");
-  }
-
-  function select(kind) {
-    const url = new URL(location.href);
-    for (const [name, value] of [["tur", kind], ["yil", year.value]]) {
-      if (value) url.searchParams.set(name, value);
-      else url.searchParams.delete(name);
-    }
-    history.replaceState(history.state, "", url);
-    render(kind);
+    const type = query.get("tur");
+    const kind = query.get("alan");
+    setSelect(category, type === "Sirküler" && ["vergi", "sgk"].includes(kind) ? kind : type);
+    const requestedYear = years.find(option => option.value === query.get("yil")) || latestYear;
+    if (requestedYear) requestedYear.checked = true;
+    setSelect(month, query.get("ay"));
+    render();
   }
 
   filters.hidden = false;
   readUrl();
-  filters.addEventListener("click", event => {
-    const button = event.target.closest("button[data-filter]");
-    if (button) select(button.dataset.filter);
+  if (location.hash === "#yayin-filtreleri") filters.scrollIntoView();
+  filters.addEventListener("change", () => {
+    const url = new URL(location.href);
+    const kind = ["vergi", "sgk"].includes(category.value) ? category.value : "";
+    const selection = { tur: kind ? "Sirküler" : category.value, alan: kind, yil: years.find(option => option.checked)?.value, ay: month.value };
+    for (const [key, value] of Object.entries(selection)) {
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    }
+    history.replaceState(history.state, "", url);
+    render();
   });
-  year.addEventListener("change", () => select(options.find(button => button.getAttribute("aria-pressed") === "true").dataset.filter));
   window.addEventListener("popstate", readUrl);
 }

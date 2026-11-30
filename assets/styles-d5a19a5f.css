@@ -929,17 +929,43 @@ main:focus { outline: none; }
 .phase-card:target { outline: 2px solid var(--blue); outline-offset: 2px; }
 .publication-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .8rem; color: var(--muted); font-size: .85rem; }
 .sample-badge { display: inline-block; padding: .15rem .5rem; border: 1px solid #a2b8b3; border-radius: 1rem; background: #edf4f2; color: #234850; font-size: .78rem; }
-.publication-filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
-.publication-controls { display: flex; flex-wrap: wrap; align-items: baseline; gap: .65rem 1rem; }
-.publication-year { display: flex; align-items: center; gap: .5rem; font-weight: 650; }
-.publication-year select { font: inherit; padding: .45rem .75rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--white); color: var(--ink); }
-.publication-sources { margin-top: 2rem; }
-.publication-sources h2 { margin-bottom: .75rem; }
-.publication-sources ul { padding-inline-start: 1.2rem; }
-.publication-sources li + li { margin-top: .4rem; }
-.publication-filters button { padding: .5rem .9rem; border: 1px solid #aec9c6; border-radius: 2rem; background: white; color: var(--ink); cursor: pointer; }
-.publication-filters button[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: white; }
-[data-filter-status]:not(:empty) { margin: 0 0 1rem; color: var(--muted); }
+.publication-archive, .circular-reading { padding-block: clamp(2rem, 5vw, 4.5rem); }
+.publication-archive h1, .circular-reading h1 { margin: 0; font-size: clamp(1.95rem, 4.4vw, 3.5rem); line-height: 1.13; overflow-wrap: anywhere; }
+.publication-controls { display: flex; flex-wrap: wrap; align-items: end; gap: .65rem 1rem; padding-block: 1rem; margin-top: 1rem; border-bottom: 1px solid var(--line); scroll-margin-top: 6rem; }
+.publication-controls > label { display: grid; flex: 0 1 12rem; min-width: 0; gap: .25rem; color: var(--muted); font-size: .85rem; }
+.publication-controls > label:has(#publication-category) { flex-basis: 15rem; }
+.publication-controls select, .publication-years span { min-width: 0; min-height: 2.9rem; border: 1px solid #a2b8b3; border-radius: .4rem; background: var(--white); color: var(--ink); font: inherit; font-size: .98rem; }
+.publication-controls select { width: 100%; padding: .45rem .8rem; }
+.publication-years { flex: 0 1 16.5rem; min-width: 0; border: 0; padding: 0; margin: 0; }
+.publication-years legend { padding: 0; margin-bottom: .25rem; color: var(--muted); font-size: .85rem; }
+.publication-years > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; }
+.publication-years label { position: relative; display: block; cursor: pointer; }
+.publication-years input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.publication-years span { display: grid; place-items: center; font-variant-numeric: tabular-nums; }
+.publication-years input:checked + span { border-color: var(--navy); background: var(--navy); color: var(--white); }
+.publication-years input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 2px; }
+.publication-results { margin: 0 0 .45rem auto; color: var(--muted); font-size: .85rem; }
+[data-publication-group] { margin-top: 1.45rem; }
+[data-publication-group] h2 { margin: 0; font-size: 1.3rem; }
+.publication-archive-list { margin: 0; padding: 0; list-style: none; }
+.publication-archive-list li + li { border-top: 1px solid var(--line); }
+.publication-row { display: grid; grid-template-columns: clamp(4.25rem, 12vw, 7rem) minmax(0, 1fr); gap: clamp(.7rem, 2vw, 1.3rem); align-items: start; padding-block: .9rem; text-decoration: none; }
+.publication-row img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; border-radius: .35rem; }
+.publication-row h3 { margin: .15rem 0; font-size: clamp(1rem, 1.85vw, 1.24rem); line-height: 1.3; overflow-wrap: anywhere; }
+.publication-row:hover h3, .publication-row:focus-visible h3 { color: var(--blue); text-decoration: underline; text-underline-offset: .15em; }
+.publication-row p { margin: 0; color: var(--muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: .92rem; line-height: 1.5; }
+.circular-reading { max-width: min(var(--site-max, 82rem), 56rem); }
+.circular-back { display: inline-block; margin-bottom: 1.2rem; }
+.circular-reading .publication-meta { margin-top: .8rem; }
+.circular-reading .detail-prose { margin-top: 1.6rem; }
+.circular-reading .detail-prose h2 { margin: 1.45rem 0 .55rem; font-size: clamp(1.18rem, 2.25vw, 1.55rem); }
+.circular-reading .detail-prose p { margin: 0 0 .75rem; }
+.circular-table { overflow-wrap: anywhere; margin-block: 1rem 1.5rem; }
+.circular-table table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: .92rem; line-height: 1.45; }
+.circular-table caption { padding-bottom: .35rem; text-align: left; color: var(--muted); }
+.circular-table th, .circular-table td { padding: .55rem; border: 1px solid var(--line); vertical-align: top; text-align: left; }
+.circular-table th { background: #edf4f2; }
+.circular-actions { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; margin-top: 1.75rem; padding-top: 1rem; border-top: 1px solid var(--line); }
 .publication-reading header { display: grid; justify-items: start; gap: .8rem; margin-bottom: 2.25rem; }
 .publication-preview {
   max-width: 49rem;
@@ -1014,10 +1040,15 @@ main:focus { outline: none; }
 .model-partner-opening .model-partner-portrait img { filter: grayscale(1) contrast(.98); }
 .phase-partner-card .team-portrait,
 .model-partner-opening .model-partner-portrait { overflow: hidden; }
-.phase-partner-card .team-portrait :is(.portrait-nedim-tolga-suer, .portrait-anil-zeybek),
-.model-partner-opening .model-partner-portrait :is(.portrait-nedim-tolga-suer, .portrait-anil-zeybek) {
-  object-fit: contain;
-  object-position: center bottom;
+:is(.phase-partner-card .team-portrait, .model-partner-opening .model-partner-portrait) .portrait-nedim-tolga-suer {
+  object-fit: cover;
+  object-position: center 35%;
+}
+:is(.phase-partner-card .team-portrait, .model-partner-opening .model-partner-portrait) .portrait-anil-zeybek {
+  object-fit: cover;
+  object-position: center 17%;
+  transform: scale(1.06);
+  transform-origin: right 40%;
 }
 .phase-partner-card .team-portrait .elitax-initials { color: #232a2c; background: #d6dbd9; }
 .phase-partner-card .team-card-copy { padding: 1.2rem 1.3rem; }
@@ -1028,6 +1059,15 @@ main:focus { outline: none; }
 }
 @media (max-width: 36rem) {
   .phase-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 49rem) {
+  .publication-controls { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: .75rem; }
+  .publication-years, .publication-results { grid-column: 1 / -1; }
+  .publication-results { justify-self: end; margin: 0; }
+}
+@media (max-width: 36rem) {
+  .publication-row .publication-meta { font-size: .76rem; gap: .15rem .45rem; }
 }
 
 .home-page .sector-heading { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-bottom: clamp(1.75rem,4vw,3rem); }
