@@ -1,4 +1,7 @@
 const contactForm = document.querySelector("[data-contact-form]");
+const requestedTopic = new URLSearchParams(location.search).get("konu");
+const publicContactLink = document.querySelector("[data-public-contact] a");
+if (publicContactLink && requestedTopic === "Kariyer") publicContactLink.href += "?subject=Kariyer";
 
 if (contactForm && contactForm.getAttribute("action") === "/api/iletisim" && ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
   contactForm.closest(".elitax-form-section").hidden = false;
@@ -6,6 +9,8 @@ if (contactForm && contactForm.getAttribute("action") === "/api/iletisim" && ["l
   const fields = contactForm.querySelector("[data-contact-fields]");
   const status = contactForm.querySelector("[data-contact-status]");
   const submit = contactForm.querySelector("button[type=submit]");
+  const topic = contactForm.elements.konu;
+  if ([...topic.options].some(option => option.value === requestedTopic)) topic.value = requestedTopic;
 
   fetch("/api/durum", { headers: { Accept: "application/json" }, cache: "no-store" })
     .then((response) => response.ok && response.json())
@@ -37,7 +42,8 @@ if (contactForm && contactForm.getAttribute("action") === "/api/iletisim" && ["l
         status.textContent = result.error || "Test talebi kaydedilemedi. Lütfen yeniden deneyin.";
       } else {
         contactForm.reset();
-        status.textContent = `Test talebiniz kaydedildi. Referans numaranız ${result.referans}.`;
+        if (requestedTopic === "Kariyer") topic.value = requestedTopic;
+        status.textContent = `Mesajınız yerel önizlemeye kaydedildi. Referans numaranız ${result.referans}.`;
       }
     } catch {
       status.textContent = "Kayıt servisine ulaşılamadı. Lütfen yeniden deneyin.";
@@ -51,6 +57,20 @@ if (contactForm && contactForm.getAttribute("action") === "/api/iletisim" && ["l
 // These bookmarks predate the separate partner biography pages.
 const siteHome = new URL(document.querySelector(".site-brand").href);
 const projectPath = location.pathname.slice(siteHome.pathname.length - 1);
+if (/^\/sektorler(?:\/index\.html|\/)?$/.test(projectPath)) {
+  const formerSectors = new Map([
+    ["uretim-ve-sanayi", "endustriyel-uretim"],
+    ["enerji-ve-altyapi", "enerji-ve-dogal-kaynaklar"],
+    ["teknoloji-ve-ar-ge", "teknoloji-medya-ve-telekomunikasyon"],
+    ["finansal-hizmetler", "bankacilik-ve-finansal-hizmetler"],
+  ]);
+  const followFormerSector = () => {
+    const target = formerSectors.get(location.hash.slice(1));
+    if (target) location.replace(new URL(`sektorler/${target}/`, siteHome));
+  };
+  followFormerSector();
+  window.addEventListener("hashchange", followFormerSector);
+}
 if (/^\/(?:hakkimizda|ekibimiz)(?:\/index\.html|\/)?$/.test(projectPath)) {
   const formerPartners = new Set([
     "nedim-tolga-suer",

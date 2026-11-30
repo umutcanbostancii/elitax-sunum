@@ -894,6 +894,14 @@ main:focus { outline: none; }
 .contact-page .model-contact-card dl { margin-bottom: 0; }
 .contact-write { border-top: 1px solid #afc9c6; padding-top: 1.45rem; margin-top: 1.45rem; }
 .contact-write .button { width: fit-content; }
+.contact-wordmark {
+  margin-bottom: clamp(1.55rem, 4vw, 3rem);
+  font-size: clamp(2.8rem, 6.6vw, 6rem);
+}
+.contact-write form { margin-top: 1rem; }
+.contact-write form .button { margin-top: 1rem; }
+.contact-write #form-note { font-size: .88rem; color: var(--muted); }
+.service-approach { margin-bottom: 2rem; }
 @media (min-width: 58rem) {
   .contact-page > .site-shell:has(.contact-write:not([hidden])) { display: block; }
   .contact-page .model-contact-card:has(.contact-write:not([hidden])) {
@@ -950,6 +958,13 @@ main:focus { outline: none; }
 .publication-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .8rem; color: var(--muted); font-size: .85rem; }
 .sample-badge { display: inline-block; padding: .15rem .5rem; border: 1px solid #a2b8b3; border-radius: 1rem; background: #edf4f2; color: #234850; font-size: .78rem; }
 .publication-filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.publication-controls { display: flex; flex-wrap: wrap; align-items: baseline; gap: .65rem 1rem; }
+.publication-year { display: flex; align-items: center; gap: .5rem; font-weight: 650; }
+.publication-year select { font: inherit; padding: .45rem .75rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--white); color: var(--ink); }
+.publication-sources { margin-top: 2rem; }
+.publication-sources h2 { margin-bottom: .75rem; }
+.publication-sources ul { padding-inline-start: 1.2rem; }
+.publication-sources li + li { margin-top: .4rem; }
 .publication-filters button { padding: .5rem .9rem; border: 1px solid #aec9c6; border-radius: 2rem; background: white; color: var(--ink); cursor: pointer; }
 .publication-filters button[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: white; }
 [data-filter-status]:not(:empty) { margin: 0 0 1rem; color: var(--muted); }
@@ -991,6 +1006,7 @@ main:focus { outline: none; }
 }
 .sector-services { margin: .25rem 0 0; padding-inline-start: 1.1rem; }
 .sector-services li + li { margin-top: .45rem; }
+.sector-detail-image img { display: block; width: 100%; border-radius: var(--panel-radius); }
 .site-search-form, .search-results, #search-status { max-width: 48rem; }
 .site-search-form label { display: block; margin-bottom: .45rem; font-weight: 600; }
 .site-search-form > div { display: flex; gap: .6rem; }
@@ -1024,6 +1040,13 @@ main:focus { outline: none; }
 .phase-partner-card .team-portrait { aspect-ratio: 5/4; height: auto; border-radius: 0; background: #ddd; }
 .phase-partner-card .team-portrait img { height: 100%; width: 100%; object-fit: cover; object-position: center 23%; filter: grayscale(1) contrast(.98); }
 .model-partner-opening .model-partner-portrait img { filter: grayscale(1) contrast(.98); }
+.phase-partner-card .team-portrait,
+.model-partner-opening .model-partner-portrait { overflow: hidden; }
+.phase-partner-card .team-portrait :is(.portrait-nedim-tolga-suer, .portrait-anil-zeybek),
+.model-partner-opening .model-partner-portrait :is(.portrait-nedim-tolga-suer, .portrait-anil-zeybek) {
+  object-fit: contain;
+  object-position: center bottom;
+}
 .phase-partner-card .team-portrait .elitax-initials { color: #232a2c; background: #d6dbd9; }
 .phase-partner-card .team-card-copy { padding: 1.2rem 1.3rem; }
 .phase-kunye { margin-top: 1rem; }
