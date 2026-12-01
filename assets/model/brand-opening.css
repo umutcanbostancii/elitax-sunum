@@ -124,7 +124,7 @@
     calc(var(--photo-inset-right) * (1 - var(--photo-progress)))
     calc(var(--photo-inset-bottom) * (1 - var(--photo-progress)))
     calc(var(--photo-inset-left) * (1 - var(--photo-progress)))
-    round 1rem 1rem 1rem .16rem
+    round var(--photo-radius, 1rem) var(--photo-radius, 1rem) var(--photo-radius, 1rem) var(--photo-radius, .16rem)
   );
 }
 .brand-opening-media img {
@@ -152,9 +152,37 @@
 .brand-replay:hover { text-decoration: underline; }
 .brand-replay:focus-visible { outline-offset: 5px; }
 
-@media (prefers-reduced-motion: no-preference) and (min-width: 55.001rem) {
+@media (min-width: 68rem) {
+  .brand-opening-stage {
+    --opening-visible-height: calc(100svh - var(--opening-header-height, 5.3125rem) - 1px);
+    --opening-square: clamp(35rem, max(48vw, var(--opening-visible-height)), min(57vw, max(53rem, var(--opening-visible-height))));
+    background: #e6efeb;
+  }
+  .brand-opening-layout {
+    width: 100%;
+    max-width: none;
+    grid-template-columns: minmax(0, 1fr) var(--opening-square);
+    gap: 0;
+    padding-block: 0;
+  }
+  .brand-opening-copy {
+    padding: 1.75rem clamp(1.5rem, 3.5vw, 4rem) 1.75rem max(1.25rem, calc((100% + var(--opening-square) - 82rem) / 2));
+  }
   .brand-opening-media {
-    translate: 0 calc(clamp(2rem, 5.5vw, 5rem) * var(--photo-progress));
+    --photo-inset-top: 14%;
+    --photo-inset-right: 10%;
+    --photo-inset-bottom: 14%;
+    --photo-inset-left: 16%;
+    --photo-radius: calc(1rem * (1 - var(--photo-progress)));
+  }
+  .brand-opening-stage.is-pinned .brand-opening {
+    position: sticky;
+    top: var(--opening-header-height);
+  }
+  .brand-opening-stage.is-pinned::after {
+    content: "";
+    display: block;
+    height: clamp(10rem, 23svh, 14rem);
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -186,7 +214,7 @@
   100% { transform: translate(.06em, 1.17em) rotate(15deg); opacity: 0; }
 }
 @keyframes brand-line-settle { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@media (max-width: 55rem) {
+@media (width < 68rem) {
   .brand-opening-layout { grid-template-columns: minmax(0, 1fr); gap: 1.7rem; padding-block: 2.6rem 1.7rem; }
   .brand-line { font-size: clamp(2.9rem, 13.2vw, 5.55rem); }
   .brand-opening-media {
