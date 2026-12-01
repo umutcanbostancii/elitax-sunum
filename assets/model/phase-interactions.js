@@ -20,7 +20,7 @@ if (filters) {
       for (const row of rows) {
         const rowCategory = row.dataset.publicationCategory;
         const matchesCategory = !category.value || rowCategory === category.value ||
-          (category.value === "Sirküler" && ["vergi", "sgk"].includes(rowCategory));
+          (category.value === "Sirküler" && rowCategory === "vergi");
         row.hidden = !(matchesYear && matchesCategory &&
           (!month.value || row.dataset.publicationMonth === month.value));
         if (!row.hidden) groupCount++;
@@ -41,7 +41,7 @@ if (filters) {
     const query = new URLSearchParams(location.search);
     const type = query.get("tur");
     const kind = query.get("alan");
-    setSelect(category, type === "Sirküler" && ["vergi", "sgk"].includes(kind) ? kind : type);
+    setSelect(category, type === "Sirküler" && kind === "vergi" ? kind : type);
     const requestedYear = years.find(option => option.value === query.get("yil")) || latestYear;
     if (requestedYear) requestedYear.checked = true;
     setSelect(month, query.get("ay"));
@@ -53,7 +53,7 @@ if (filters) {
   if (location.hash === "#yayin-filtreleri") filters.scrollIntoView();
   filters.addEventListener("change", () => {
     const url = new URL(location.href);
-    const kind = ["vergi", "sgk"].includes(category.value) ? category.value : "";
+    const kind = category.value === "vergi" ? category.value : "";
     const selection = { tur: kind ? "Sirküler" : category.value, alan: kind, yil: years.find(option => option.checked)?.value, ay: month.value };
     for (const [key, value] of Object.entries(selection)) {
       if (value) url.searchParams.set(key, value);
