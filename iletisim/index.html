@@ -14,8 +14,10 @@
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Organization","name":"ELITAX Şirketler Grubu"},{"@context":"https://schema.org","@type":"WebPage","name":"İletişim","description":"Vergi, finansman, raporlama veya iş ve sosyal güvenlik ihtiyaçlarınız hakkında görüşmek için bize yazabilirsiniz.","inLanguage":"tr-TR","isPartOf":{"@type":"WebSite","name":"ELITAX Şirketler Grubu","inLanguage":"tr-TR"}}]</script>
 <link rel="icon" href="/elitax-sunum/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/elitax-sunum/assets/styles-c2fbd403.css?v=f250563fb568">
+
 <script defer src="/elitax-sunum/assets/model/site.js?v=153d5834ee4a"></script>
 <script defer src="/elitax-sunum/assets/model-client.js?v=8e2d527e922c"></script>
+<script defer src="/elitax-sunum/assets/model/contact-mail.js?v=71832e4183dd"></script>
 </head>
 <body id="page-top" class="detail-page">
 <a class="skip-link" href="#main">İçeriğe geç</a>
@@ -69,7 +71,7 @@
       <section class="contact-write elitax-form-section" aria-labelledby="form-heading" hidden>
     <h3 id="form-heading">Bize yazın</h3>
     <p id="form-note">Yerel önizleme. Mesaj bu bilgisayarda kaydedilir. E-posta gönderilmez.</p>
-    <form data-contact-form action="/elitax-sunum/api/iletisim" method="post" aria-describedby="form-note">
+    <form data-contact-form data-contact-recipient="info@elitax.com.tr" action="/elitax-sunum/api/iletisim" method="post" aria-describedby="form-note">
       <fieldset data-contact-fields disabled>
         <legend class="elitax-sr-only">İletişim bilgileri ve mesaj</legend>
         <div class="elitax-form-grid">
@@ -77,7 +79,7 @@
           <label class="elitax-full-field" for="konu">İlgili Konu<select id="konu" name="konu" required><option value="">Konu seçin</option><option value="Vergi Tasdik Hizmetleri">Vergi Tasdik Hizmetleri</option><option value="Vergi Danışmanlığı ve Uyum">Vergi Danışmanlığı ve Uyum</option><option value="Uluslararası Vergilendirme">Uluslararası Vergilendirme</option><option value="Şirket Yapılandırmaları, M&amp;A ve Kurumsal Finansman">Şirket Yapılandırmaları, M&amp;A ve Kurumsal Finansman</option><option value="Vergi İncelemeleri ve Uyuşmazlıklar">Vergi İncelemeleri ve Uyuşmazlıklar</option><option value="İş ve Sosyal Güvenlik Hizmetleri">İş ve Sosyal Güvenlik Hizmetleri</option><option value="Muhasebe, Finansal Raporlama ve Bordro Yönetimi (Outsourcing)">Muhasebe, Finansal Raporlama ve Bordro Yönetimi (Outsourcing)</option><option value="Genel Bilgi">Genel Bilgi</option><option value="Kariyer">Kariyer</option></select></label>
           <label class="elitax-full-field" for="mesaj">Mesajınız<textarea id="mesaj" name="mesaj" rows="5" maxlength="3000" required></textarea></label>
         </div>
-        <button class="button button-dark" type="submit">Mesaj gönder <span aria-hidden="true">↗</span></button>
+        <button class="button button-dark" type="submit"><span data-contact-submit-label>Mesaj gönder</span> <span aria-hidden="true">↗</span></button>
       </fieldset>
       <p class="elitax-form-status" data-contact-status role="status" tabindex="-1">Yerel kayıt bağlantısı kontrol ediliyor.</p>
       <noscript><p>Yerel test formunu kullanmak için tarayıcınızda JavaScript’i etkinleştirin.</p></noscript>
