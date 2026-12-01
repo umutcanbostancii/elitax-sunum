@@ -1,0 +1,205 @@
+.home-page .brand-opening-header {
+  background: #f7faf8;
+  border-color: #c6d7d3;
+}
+.brand-opening-header .site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  font-size: clamp(1.2rem, 2vw, 1.65rem);
+  letter-spacing: .11em;
+}
+.brand-opening-header .site-brand img { width: 2rem; height: 2rem; }
+.brand-opening-header .header-inner { min-height: clamp(4.2rem, 6vw, 5.25rem); }
+.brand-opening-header .site-menu > .button { border-radius: .45rem; }
+
+.brand-opening {
+  background: #e6efeb;
+  border-bottom: 1px solid #c6d7d3;
+  color: var(--ink);
+  overflow: clip;
+}
+.brand-opening-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  gap: clamp(1.5rem, 4.5vw, 5rem);
+  align-items: center;
+  padding-block: clamp(2.65rem, 6vw, 6.8rem);
+}
+.brand-opening-copy { min-width: 0; }
+.brand-opening .eyebrow { margin: 0 0 1.2rem; color: #254f56; font-size: .74rem; }
+.brand-line {
+  display: flex;
+  width: fit-content;
+  align-items: baseline;
+  position: relative;
+  line-height: .96;
+  font-size: clamp(2.25rem, 7vw, 7.1rem);
+  font-weight: 790;
+  letter-spacing: -.055em;
+  color: #102b3c;
+  isolation: isolate;
+}
+.brand-line-bridge {
+  display: grid;
+  grid-template-columns: 0fr;
+  position: relative;
+}
+.brand-line-size { display: flex; align-items: baseline; overflow: hidden; min-width: 0; visibility: hidden; white-space: nowrap; }
+.brand-line-discard {
+  position: absolute;
+  display: flex;
+  align-items: baseline;
+  inset: 0 auto auto 0;
+  opacity: 0;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.brand-line-last-e { position: relative; z-index: 1; display: inline-block; color: #287575; }
+.brand-line-plus {
+  display: inline-block;
+  align-self: center;
+  padding-inline: .2em;
+  color: #4e7475;
+  font-weight: 480;
+  font-size: .66em;
+}
+.brand-line-a-x, .brand-line-discard > :last-child { color: #164950; }
+.brand-line-wrap {
+  width: max-content;
+  max-width: 100%;
+  margin-bottom: clamp(1.6rem, 2.6vw, 2.65rem);
+}
+.brand-line-label-anchor { position: relative; }
+.brand-line-caption {
+  position: absolute;
+  top: calc(100% + .42rem);
+  left: 0;
+  visibility: hidden;
+  color: #385960;
+  font-size: clamp(.6875rem, 1.05vw, .875rem);
+  font-weight: 450;
+  line-height: 1.25;
+  letter-spacing: .035em;
+  white-space: nowrap;
+}
+.brand-line-wrap::after {
+  content: "";
+  display: block;
+  width: 2.6rem;
+  height: 3px;
+  margin-top: 1.45rem;
+  background: #398580;
+  transform-origin: left;
+}
+.brand-opening h1 {
+  font-size: clamp(1.85rem, 3.25vw, 3.75rem);
+  line-height: 1.11;
+  max-width: 23ch;
+  margin: 0;
+  text-wrap: balance;
+}
+.brand-opening-copy > p:not(.eyebrow) {
+  max-width: 50ch;
+  margin: .95rem 0 1.55rem;
+  font-size: clamp(.99rem, 1.16vw, 1.08rem);
+  color: #385960;
+  line-height: 1.63;
+}
+.brand-opening-media {
+  --photo-progress: 1;
+  --photo-inset-top: 3%;
+  --photo-inset-right: 4%;
+  --photo-inset-bottom: 3%;
+  --photo-inset-left: 17%;
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  margin: 0;
+  overflow: hidden;
+  background: #16353d;
+  clip-path: inset(
+    calc(var(--photo-inset-top) * (1 - var(--photo-progress)))
+    calc(var(--photo-inset-right) * (1 - var(--photo-progress)))
+    calc(var(--photo-inset-bottom) * (1 - var(--photo-progress)))
+    calc(var(--photo-inset-left) * (1 - var(--photo-progress)))
+    round 1rem 1rem 1rem .16rem
+  );
+}
+.brand-opening-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 52% 47%;
+  transform-origin: right center;
+  transform: scale(calc(1.09 - .09 * var(--photo-progress)));
+}
+.brand-opening-actions { display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; align-items: center; }
+.brand-opening-actions .button { border-radius: .45rem; }
+.brand-replay {
+  margin-top: .9rem;
+  padding: .5rem 0;
+  border: 0;
+  background: none;
+  color: #3b636b;
+  font: inherit;
+  font-size: .8rem;
+  cursor: pointer;
+}
+.brand-replay:hover { text-decoration: underline; }
+.brand-replay:focus-visible { outline-offset: 5px; }
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 55.001rem) {
+  .brand-opening-media {
+    translate: 0 calc(clamp(2rem, 5.5vw, 5rem) * var(--photo-progress));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .is-animating .brand-line-bridge {
+    animation: brand-join 1.2s cubic-bezier(.45, 0, .23, 1) 2.15s both;
+  }
+  .is-animating .brand-line-discard { opacity: 1; }
+  .is-animating .brand-line-discard > .brand-line-plus,
+  .is-animating .brand-line-discard > .brand-line-label-anchor {
+    animation: brand-fade 650ms ease-in-out 1.75s both;
+  }
+  .is-animating .brand-line-caption {
+    visibility: visible;
+    animation: brand-caption-out 440ms ease-in-out 1.5s both;
+  }
+  .is-animating .brand-line-last-e {
+    animation: brand-e-fall 1s cubic-bezier(.48, 0, .72, .7) 1.5s both;
+  }
+  .is-animating .brand-line-wrap::after {
+    animation: brand-line-settle 700ms ease-out 2.65s both;
+  }
+}
+@keyframes brand-join { from { grid-template-columns: 1fr; } to { grid-template-columns: 0fr; } }
+@keyframes brand-caption-out { to { opacity: 0; transform: translateY(.25em); visibility: hidden; } }
+@keyframes brand-fade { to { opacity: 0; } }
+@keyframes brand-e-fall {
+  0% { transform: none; opacity: 1; }
+  38% { transform: translateY(.18em) rotate(5deg); opacity: 1; }
+  100% { transform: translate(.06em, 1.17em) rotate(15deg); opacity: 0; }
+}
+@keyframes brand-line-settle { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (max-width: 55rem) {
+  .brand-opening-layout { grid-template-columns: minmax(0, 1fr); gap: 1.7rem; padding-block: 2.6rem 1.7rem; }
+  .brand-line { font-size: clamp(2.9rem, 13.2vw, 5.55rem); }
+  .brand-opening-media {
+    --photo-inset-top: 0%;
+    --photo-inset-right: 0%;
+    --photo-inset-bottom: 36%;
+    --photo-inset-left: 0%;
+    max-width: 34rem;
+    justify-self: end;
+  }
+}
+@media (max-width: 25rem) {
+  .brand-opening .eyebrow { max-width: 30ch; }
+  .brand-opening-actions { gap: .3rem .85rem; }
+  .brand-opening-actions .button, .brand-opening-actions .text-link { font-size: .9rem; }
+}
